@@ -4,171 +4,230 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080808">
 <meta name="description" content="Регистрация команды на турнир Street Dota по Dota 2.">
 <title>Street Dota — регистрация команды</title>
 <style>
   :root {
-    --bg: #0b0d10;
-    --panel: #131820;
-    --panel-2: #0f1319;
-    --line: #252c36;
-    --text: #e9edf2;
-    --muted: #8d97a4;
-    --accent: #ff7043;
-    --accent-ring: rgba(255, 112, 67, .22);
-    --bad: #ff7361;
-    --radius: 14px;
+    --bg: #080808;
+    --surface: #111111;
+    --surface-2: #161616;
+    --surface-3: #1c1c1c;
+    --line: rgba(255, 255, 255, .09);
+    --line-strong: rgba(255, 255, 255, .16);
+    --text: #fafafa;
+    --text-soft: #d4d4d4;
+    --muted: #aeaeae;
+    --faint: #7e7e7e;
+    --accent: #a2bcff;
+    --accent-strong: #7698fd;
+    --accent-soft: rgba(118, 152, 253, .16);
+    --good: #6bd586;
+    --bad: #f17471;
+    --btn: #ededed;
+    --btn-text: #080808;
+    --radius: 10px;
+    --radius-sm: 8px;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
   }
 
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    background:
-      radial-gradient(1100px 520px at 84% -20%, rgba(255, 112, 67, .14), transparent 62%),
-      var(--bg);
+    background: var(--bg);
     color: var(--text);
-    font: 16px/1.55 "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font: 14px/1.55 var(--font);
+    -webkit-font-smoothing: antialiased;
     -webkit-text-size-adjust: 100%;
   }
 
+  ::selection { background: rgba(162, 188, 255, .24); color: #fff; }
+
   .wrap {
-    max-width: 920px;
+    max-width: 760px;
     margin: 0 auto;
-    padding: 40px 20px 72px;
+    padding: 52px 24px 80px;
   }
 
-  .hero { padding-bottom: 24px; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
-  .hero::before {
-    content: "";
-    display: block;
-    width: 46px;
-    height: 3px;
-    margin-bottom: 18px;
-    background: var(--accent);
-    border-radius: 99px;
+  .hero { padding-bottom: 24px; margin-bottom: 20px; }
+  .eyebrow {
+    margin: 0 0 8px;
+    color: var(--faint);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .08em;
+    text-transform: uppercase;
   }
-  .eyebrow { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
   h1 {
-    margin: 0 0 12px;
-    font-size: clamp(30px, 5vw, 44px);
-    line-height: 1.08;
-    letter-spacing: -.025em;
-    font-weight: 700;
+    margin: 0;
+    font-size: clamp(34px, 6vw, 46px);
+    line-height: 1.02;
+    letter-spacing: -.035em;
+    font-weight: 600;
   }
+
   .card, .player {
-    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 18px 20px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .field { display: grid; gap: 6px; min-width: 0; }
-  .field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .field label { font-size: 12.5px; font-weight: 500; color: var(--muted); }
   input {
     width: 100%;
-    padding: 11px 13px;
-    background: #0b0f14;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    padding: 10px 12px;
+    background: #0b0b0b;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
     color: var(--text);
     font: inherit;
-    font-size: 15px;
-    transition: border-color .15s, box-shadow .15s;
+    font-size: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
+    transition: border-color .15s, box-shadow .15s, background .15s;
   }
-  input::placeholder { color: #5c6672; }
+  input::placeholder { color: #5f5f5f; }
+  input:hover { border-color: rgba(255, 255, 255, .22); }
   input:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-ring);
+    background: #0d0d0d;
+    border-color: var(--accent-strong);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
-  input[aria-invalid="true"] { border-color: var(--bad); }
-  input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(255, 115, 97, .2); }
+  input[aria-invalid="true"] { border-color: rgba(241, 116, 113, .72); }
+  input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(241, 116, 113, .16); }
 
-  .err { margin: 0; font-size: 12.5px; line-height: 1.35; color: var(--bad); }
+  .err { margin: 0; font-size: 12px; line-height: 1.35; color: var(--bad); }
   .err:empty { display: none; }
 
-  .player-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .player-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
   .num {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
     display: grid;
     place-items: center;
     flex: none;
     border: 1px solid var(--line);
-    border-radius: 8px;
-    background: #1b222b;
-    color: var(--muted);
-    font: 600 14px/1 ui-monospace, Consolas, "Courier New", monospace;
+    border-radius: 6px;
+    background: var(--surface-3);
+    color: var(--faint);
+    font: 500 12px/1 var(--mono);
     transition: background .15s, color .15s, border-color .15s;
   }
   .player[data-filled="true"] .num {
-    background: #1d2b22;
-    border-color: #35543f;
-    color: #8fe0ad;
+    background: rgba(107, 213, 134, .1);
+    border-color: rgba(107, 213, 134, .3);
+    color: var(--good);
   }
-  .player-head h2 { margin: 0; font-size: 16px; font-weight: 600; }
+  .player-head h2 { margin: 0; font-size: 14px; font-weight: 550; letter-spacing: -.01em; }
   .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
   .progress {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 4px 0 20px;
-    font-size: 13.5px;
-    color: var(--muted);
+    margin: 4px 2px 18px;
+    font-size: 12.5px;
+    color: var(--faint);
   }
-  .bar { flex: 1; height: 4px; border-radius: 99px; background: #1a2028; overflow: hidden; }
-  .bar span { display: block; width: 0; height: 100%; background: var(--accent); transition: width .2s; }
-  #progress-label { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; }
+  .bar { flex: 1; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+  .bar span { display: block; width: 0; height: 100%; background: var(--accent-strong); transition: width .2s; }
+  #progress-label { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
 
   .form-error {
-    margin: 0 0 16px;
-    padding: 12px 14px;
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    border: 1px solid rgba(241, 116, 113, .24);
     border-left: 3px solid var(--bad);
-    background: rgba(255, 115, 97, .08);
-    border-radius: 0 10px 10px 0;
-    font-size: 14px;
-    color: #ffb3a9;
+    background: rgba(241, 116, 113, .07);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    color: #ffb4b2;
   }
 
-  .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .note { margin: 0; max-width: 44ch; font-size: 13px; color: var(--muted); }
+  .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
+  .note { margin: 0; max-width: 46ch; font-size: 12px; color: var(--faint); }
 
   .btn {
     appearance: none;
     border: 0;
-    border-radius: 11px;
-    padding: 13px 26px;
+    border-radius: var(--radius-sm);
+    padding: 10px 18px;
     font: inherit;
-    font-size: 15.5px;
-    font-weight: 650;
+    font-size: 13.5px;
+    font-weight: 500;
     cursor: pointer;
-    transition: filter .15s, background .15s, border-color .15s;
+    transition: background .15s, border-color .15s, color .15s, opacity .15s;
   }
-  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .btn-primary { background: var(--accent); color: #180b06; }
-  .btn-primary:hover:not(:disabled) { filter: brightness(1.07); }
+  .btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
+  .btn-primary {
+    background: var(--btn);
+    color: var(--btn-text);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 1px 2px rgba(0, 0, 0, .45);
+  }
+  .btn-primary:hover:not(:disabled) { background: #fff; }
   .btn-primary:active:not(:disabled) { transform: translateY(1px); }
-  .btn-primary:disabled { opacity: .62; cursor: progress; }
+  .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
   .btn-ghost {
-    background: transparent;
-    color: var(--text);
+    background: rgba(255, 255, 255, .04);
+    color: var(--text-soft);
     border: 1px solid var(--line);
-    font-weight: 600;
   }
-  .btn-ghost:hover { border-color: #3a4350; background: #161b22; }
+  .btn-ghost:hover { background: rgba(255, 255, 255, .08); border-color: var(--line-strong); }
 
-  .done { border-left: 3px solid var(--accent); }
-  .done h2 { margin: 0 0 8px; font-size: 22px; letter-spacing: -.01em; }
-  .done p { margin: 0 0 18px; color: var(--muted); max-width: 56ch; }
-  .done-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .done { border-color: rgba(107, 213, 134, .24); background: rgba(107, 213, 134, .04); }
+  .done h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+  .done p { margin: 0 0 18px; color: var(--muted); max-width: 56ch; font-size: 13.5px; }
+  .done-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .countdown {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 20px 18px;
+    margin-bottom: 10px;
+  }
+  .countdown-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .countdown-title { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px rgba(107, 213, 134, .12); }
+  .deadline { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .unit {
+    padding: 12px 6px 10px;
+    text-align: center;
+    background: rgba(255, 255, 255, .03);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+  .value {
+    display: block;
+    font: 500 clamp(24px, 4.8vw, 32px)/1 var(--mono);
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+  }
+  .label { display: block; margin-top: 7px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+  .countdown-note { margin: 12px 0 0; font-size: 12.5px; color: var(--accent); }
+  .countdown.is-closed .dot { background: var(--bad); box-shadow: 0 0 0 3px rgba(241, 116, 113, .12); }
+  .countdown.is-closed .value { color: var(--faint); }
 
   @media (max-width: 640px) {
-    .wrap { padding: 26px 16px 56px; }
+    .wrap { padding: 32px 16px 56px; }
     .fields { grid-template-columns: 1fr; }
     .card, .player { padding: 16px; }
+    .countdown { padding: 14px 16px 16px; }
+    .unit { padding: 10px 4px 8px; }
     .actions .btn { width: 100%; }
   }
 
@@ -182,32 +241,34 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 16px 20px;
+    padding: 14px 18px;
     list-style: none;
     cursor: pointer;
-    font-size: 16px;
-    font-weight: 650;
+    font-size: 13.5px;
+    font-weight: 500;
     border-radius: var(--radius);
+    transition: background .15s;
   }
+  .rules summary:hover { background: rgba(255, 255, 255, .03); }
   .rules summary::-webkit-details-marker { display: none; }
   .rules summary::after {
     content: "";
-    width: 8px;
-    height: 8px;
-    border-right: 2px solid var(--muted);
-    border-bottom: 2px solid var(--muted);
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid var(--faint);
+    border-bottom: 1.5px solid var(--faint);
     transform: rotate(45deg);
-    transition: transform .15s;
+    transition: transform .15s, border-color .15s;
   }
   .rules[open] summary::after { transform: rotate(-135deg); }
-  .rules summary:hover::after { border-color: var(--accent); }
-  .rules summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .rules-body { padding: 0 20px 18px; color: var(--muted); }
+  .rules summary:hover::after { border-color: var(--muted); }
+  .rules summary:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
+  .rules-body { padding: 0 18px 18px; color: var(--muted); font-size: 13px; }
   .rules-body:empty { padding: 0; }
-  .rules-body p { margin: 0 0 14px; }
+  .rules-body p { margin: 0 0 12px; }
   .rules-body a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
   .rules-body a:hover { text-decoration: underline; }
-  .rules-body ol { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+  .rules-body ol { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
 </style>
 </head>
 <body>
@@ -216,6 +277,20 @@
     <p class="eyebrow">Регистрация команды</p>
     <h1>Street Dota</h1>
   </header>
+
+  <section class="countdown" id="countdown" aria-label="До конца регистрации">
+    <div class="countdown-head">
+      <span class="countdown-title"><span class="dot" aria-hidden="true"></span><span id="registration-status">Регистрация открыта</span></span>
+      <span class="deadline">до 17 декабря, 18:00 МСК</span>
+    </div>
+    <div class="timer" id="timer" role="timer" aria-label="Время до конца регистрации">
+      <div class="unit"><span class="value" id="cd-days">00</span><span class="label" id="cd-days-label">дней</span></div>
+      <div class="unit"><span class="value" id="cd-hours">00</span><span class="label" id="cd-hours-label">часов</span></div>
+      <div class="unit"><span class="value" id="cd-minutes">00</span><span class="label" id="cd-minutes-label">минут</span></div>
+      <div class="unit"><span class="value" id="cd-seconds">00</span><span class="label" id="cd-seconds-label">секунд</span></div>
+    </div>
+    <p class="countdown-note" id="countdown-note" hidden></p>
+  </section>
 
   <details class="card rules">
     <summary>Правила!</summary>
@@ -297,6 +372,12 @@
   var againBtn = document.getElementById("again");
   var progressLabel = document.getElementById("progress-label");
   var progressFill = document.getElementById("progress-fill");
+  var countdown = document.getElementById("countdown");
+  var statusEl = document.getElementById("registration-status");
+  var countdownNote = document.getElementById("countdown-note");
+
+  var DEADLINE = new Date("2026-12-17T18:00:00+03:00");
+  var registrationClosed = false;
 
   var lastPayload = null;
 
@@ -347,6 +428,58 @@
 
   function fieldMessage(key) {
     return key === "mmr" ? "MMR — только цифры, например 6500" : "Заполните поле";
+  }
+
+  function pad(value) {
+    return String(value).padStart(2, "0");
+  }
+
+  function plural(value, one, few, many) {
+    var mod10 = value % 10;
+    var mod100 = value % 100;
+    if (mod10 === 1 && mod100 !== 11) return one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+    return many;
+  }
+
+  function closeRegistration() {
+    if (registrationClosed) return;
+    registrationClosed = true;
+    countdown.classList.add("is-closed");
+    statusEl.textContent = "Регистрация завершена";
+    countdownNote.hidden = false;
+    countdownNote.textContent = "Приём заявок закрыт 17 декабря в 18:00 МСК.";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Регистрация завершена";
+    formError.hidden = false;
+    formError.textContent = "Регистрация завершена — заявки больше не принимаются.";
+  }
+
+  function renderCountdown() {
+    var left = DEADLINE.getTime() - Date.now();
+    if (left <= 0) {
+      ["cd-days", "cd-hours", "cd-minutes", "cd-seconds"].forEach(function (id) {
+        document.getElementById(id).textContent = "00";
+      });
+      closeRegistration();
+      return true;
+    }
+
+    var days = Math.floor(left / 86400000);
+    var hours = Math.floor(left / 3600000) % 24;
+    var minutes = Math.floor(left / 60000) % 60;
+    var seconds = Math.floor(left / 1000) % 60;
+
+    document.getElementById("cd-days").textContent = pad(days);
+    document.getElementById("cd-hours").textContent = pad(hours);
+    document.getElementById("cd-minutes").textContent = pad(minutes);
+    document.getElementById("cd-seconds").textContent = pad(seconds);
+
+    document.getElementById("cd-days-label").textContent = plural(days, "день", "дня", "дней");
+    document.getElementById("cd-hours-label").textContent = plural(hours, "час", "часа", "часов");
+    document.getElementById("cd-minutes-label").textContent = plural(minutes, "минута", "минуты", "минут");
+    document.getElementById("cd-seconds-label").textContent = plural(seconds, "секунда", "секунды", "секунд");
+    return false;
   }
 
   playersBox.innerHTML = Array.from({ length: PLAYER_COUNT }, function (_, i) {
@@ -450,8 +583,10 @@
       formError.hidden = false;
       formError.textContent = "Не удалось отправить заявку: проверьте интернет и нажмите «Отправить заявку» ещё раз.";
     } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Отправить заявку";
+      if (!registrationClosed) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Отправить заявку";
+      }
     }
   }
 
@@ -462,6 +597,12 @@
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();
+
+    if (registrationClosed) {
+      formError.hidden = false;
+      formError.textContent = "Регистрация завершена — заявки больше не принимаются.";
+      return;
+    }
 
     var result = readForm();
     [teamInput].concat(Array.prototype.slice.call(form.querySelectorAll("input[id^='p']"))).forEach(clearError);
@@ -505,7 +646,10 @@
   againBtn.addEventListener("click", function () {
     form.reset();
     form.querySelectorAll("input").forEach(clearError);
-    formError.hidden = true;
+    formError.hidden = !registrationClosed;
+    if (registrationClosed) {
+      formError.textContent = "Регистрация завершена — заявки больше не принимаются.";
+    }
     lastPayload = null;
     updateProgress();
     donePanel.hidden = true;
@@ -513,6 +657,12 @@
     teamInput.focus();
     window.scrollTo({ top: 0, behavior: "auto" });
   });
+
+  if (!renderCountdown()) {
+    var countdownTimer = setInterval(function () {
+      if (renderCountdown()) clearInterval(countdownTimer);
+    }, 1000);
+  }
 
   updateProgress();
 })();
