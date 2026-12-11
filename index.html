@@ -24,6 +24,8 @@
     --accent-soft: rgba(118, 152, 253, .16);
     --good: #6bd586;
     --bad: #f17471;
+    --captain: #fab283;
+    --captain-soft: rgba(250, 178, 131, .08);
     --btn: #ededed;
     --btn-text: #080808;
     --radius: 10px;
@@ -104,7 +106,7 @@
   .err { margin: 0; font-size: 12px; line-height: 1.35; color: var(--bad); }
   .err:empty { display: none; }
 
-  .player-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .player-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
   .num {
     width: 26px;
     height: 26px;
@@ -124,6 +126,23 @@
     color: var(--good);
   }
   .player-head h2 { margin: 0; font-size: 14px; font-weight: 550; letter-spacing: -.01em; }
+  .captain {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 8px 2px 6px;
+    border: 1px solid rgba(250, 178, 131, .26);
+    border-radius: 99px;
+    background: var(--captain-soft);
+    color: var(--captain);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .captain svg { width: 11px; height: 11px; flex: none; }
+  .field-hint { color: var(--faint); font-weight: 400; }
   .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
   .progress {
@@ -482,18 +501,29 @@
     return false;
   }
 
+  var CAPTAIN_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5 5.5 8 8 4l2.5 4 3-2.5-1.2 7H3.7l-1.2-7Z"/></svg>';
+
   playersBox.innerHTML = Array.from({ length: PLAYER_COUNT }, function (_, i) {
     var n = i + 1;
+    var isCaptain = n === 1;
     return '<div class="player" role="group" aria-labelledby="p' + n + '-head">' +
       '<div class="player-head"><span class="num" aria-hidden="true">' + n + '</span>' +
-      '<h2 id="p' + n + '-head">Игрок ' + n + '</h2></div>' +
+      '<h2 id="p' + n + '-head">Игрок ' + n + '</h2>' +
+      (isCaptain ? '<span class="captain">' + CAPTAIN_ICON + 'Капитан</span>' : '') +
+      '</div>' +
       '<div class="fields">' +
       PLAYER_FIELDS.map(function (f) {
         var id = "p" + n + "-" + f.key;
+        var optional = f.key === "tg" && !isCaptain;
+        var hint = f.key === "tg"
+          ? ' <span class="field-hint">(' + (optional ? "необязательно" : "обязательно") + ')</span>'
+          : "";
+        var placeholder = f.key === "tg" && optional ? "если есть" : f.placeholder;
         return '<div class="field">' +
-          '<label for="' + id + '">' + f.label + '</label>' +
+          '<label for="' + id + '">' + f.label + hint + '</label>' +
           '<input id="' + id + '" name="p' + n + '_' + f.key + '" type="text" inputmode="' + f.inputmode +
-          '" placeholder="' + f.placeholder + '" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="' + id + '-err">' +
+          '" placeholder="' + placeholder + '" autocomplete="off" autocapitalize="off" spellcheck="false"' +
+          (optional ? '' : ' required') + ' aria-describedby="' + id + '-err">' +
           '<p class="err" id="' + id + '-err"></p>' +
           '</div>';
       }).join("") +
@@ -520,6 +550,7 @@
     var filled = 0;
     for (var n = 1; n <= PLAYER_COUNT; n++) {
       var ok = PLAYER_FIELDS.every(function (f) {
+        if (f.key === "tg" && n > 1) return true;
         return normalize(f.key, fieldEl(n, f.key).value) !== "";
       });
       if (ok) filled++;
@@ -542,8 +573,9 @@
         var f = PLAYER_FIELDS[i];
         var el = fieldEl(n, f.key);
         var value = normalize(f.key, el.value);
+        var optional = f.key === "tg" && n > 1;
         data["p" + n + "_" + f.key] = value || clean(el.value);
-        if (!value) errors.push({ el: el, message: fieldMessage(f.key) });
+        if (!value && !optional) errors.push({ el: el, message: fieldMessage(f.key) });
       }
     }
 
@@ -553,8 +585,9 @@
   function applicationText(data) {
     var lines = ["Заявка на турнир по Dota 2", "Команда: " + data.team];
     for (var n = 1; n <= PLAYER_COUNT; n++) {
-      lines.push("Игрок " + n + " — Steam: " + data["p" + n + "_steam"] +
-        ", Telegram: " + data["p" + n + "_tg"] +
+      var tg = data["p" + n + "_tg"] || "не указан";
+      lines.push("Игрок " + n + (n === 1 ? " (капитан)" : "") + " — Steam: " + data["p" + n + "_steam"] +
+        ", Telegram: " + tg +
         ", Dotabuff: " + data["p" + n + "_db"] +
         ", MMR: " + data["p" + n + "_mmr"]);
     }
