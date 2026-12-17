@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Регистрация команды на турнир Street Dota по Dota 2.">
-<title>Street Dota — регистрация команды</title>
+<meta name="description" content="Street Dota SLAM: результаты по картам и расписание матчей.">
+<title>Street Dota — SLAM</title>
 <style>
   :root {
     --bg: #080808;
@@ -21,13 +21,8 @@
     --faint: #7e7e7e;
     --accent: #a2bcff;
     --accent-strong: #7698fd;
-    --accent-soft: rgba(118, 152, 253, .16);
     --good: #6bd586;
     --bad: #f17471;
-    --captain: #fab283;
-    --captain-soft: rgba(250, 178, 131, .08);
-    --btn: #ededed;
-    --btn-text: #080808;
     --radius: 10px;
     --radius-sm: 8px;
     --font: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,14 +43,14 @@
   ::selection { background: rgba(162, 188, 255, .24); color: #fff; }
 
   .wrap {
-    max-width: 760px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 52px 24px 80px;
+    padding: 40px 24px 64px;
   }
 
-  .hero { padding-bottom: 24px; margin-bottom: 20px; }
+  .hero { margin-bottom: 24px; }
   .eyebrow {
-    margin: 0 0 8px;
+    margin: 0 0 10px;
     color: var(--faint);
     font-size: 12px;
     font-weight: 500;
@@ -63,154 +58,34 @@
     text-transform: uppercase;
   }
   h1 {
-    margin: 0;
-    font-size: clamp(34px, 6vw, 46px);
+    margin: 0 0 10px;
+    font-size: clamp(38px, 6vw, 52px);
     line-height: 1.02;
     letter-spacing: -.035em;
     font-weight: 600;
   }
-
-  .card, .player {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    margin-bottom: 10px;
-  }
-
-  .field { display: grid; gap: 6px; min-width: 0; }
-  .field label { font-size: 12.5px; font-weight: 500; color: var(--muted); }
-  input {
-    width: 100%;
-    padding: 10px 12px;
-    background: #0b0b0b;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    color: var(--text);
-    font: inherit;
-    font-size: 14px;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .03);
-    transition: border-color .15s, box-shadow .15s, background .15s;
-  }
-  input::placeholder { color: #5f5f5f; }
-  input:hover { border-color: rgba(255, 255, 255, .22); }
-  input:focus {
-    outline: none;
-    background: #0d0d0d;
-    border-color: var(--accent-strong);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
-  input[aria-invalid="true"] { border-color: rgba(241, 116, 113, .72); }
-  input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(241, 116, 113, .16); }
-
-  .err { margin: 0; font-size: 12px; line-height: 1.35; color: var(--bad); }
-  .err:empty { display: none; }
-
-  .player-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-  .num {
-    width: 26px;
-    height: 26px;
-    display: grid;
-    place-items: center;
-    flex: none;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    background: var(--surface-3);
-    color: var(--faint);
-    font: 500 12px/1 var(--mono);
-    transition: background .15s, color .15s, border-color .15s;
-  }
-  .player[data-filled="true"] .num {
-    background: rgba(107, 213, 134, .1);
-    border-color: rgba(107, 213, 134, .3);
-    color: var(--good);
-  }
-  .player-head h2 { margin: 0; font-size: 14px; font-weight: 550; letter-spacing: -.01em; }
-  .captain {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 2px 8px 2px 6px;
-    border: 1px solid rgba(250, 178, 131, .26);
-    border-radius: 99px;
-    background: var(--captain-soft);
-    color: var(--captain);
-    font-size: 10px;
-    font-weight: 500;
-    line-height: 1.6;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  .captain svg { width: 11px; height: 11px; flex: none; }
-  .field-hint { color: var(--faint); font-weight: 400; }
-  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-
-  .progress {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 4px 2px 18px;
-    font-size: 12.5px;
-    color: var(--faint);
-  }
-  .bar { flex: 1; height: 3px; border-radius: 99px; background: rgba(255, 255, 255, .08); overflow: hidden; }
-  .bar span { display: block; width: 0; height: 100%; background: var(--accent-strong); transition: width .2s; }
-  #progress-label { min-width: 4.5em; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
-
-  .form-error {
-    margin: 0 0 14px;
-    padding: 10px 12px;
-    border: 1px solid rgba(241, 116, 113, .24);
-    border-left: 3px solid var(--bad);
-    background: rgba(241, 116, 113, .07);
-    border-radius: var(--radius-sm);
-    font-size: 13px;
-    color: #ffb4b2;
-  }
-
-  .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 4px; }
-  .note { margin: 0; max-width: 46ch; font-size: 12px; color: var(--faint); }
-
-  .btn {
-    appearance: none;
-    border: 0;
-    border-radius: var(--radius-sm);
-    padding: 10px 18px;
-    font: inherit;
+  .lede {
+    margin: 0;
+    max-width: 70ch;
+    color: var(--muted);
     font-size: 13.5px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background .15s, border-color .15s, color .15s, opacity .15s;
   }
-  .btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
-  .btn-primary {
-    background: var(--btn);
-    color: var(--btn-text);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6), 0 1px 2px rgba(0, 0, 0, .45);
-  }
-  .btn-primary:hover:not(:disabled) { background: #fff; }
-  .btn-primary:active:not(:disabled) { transform: translateY(1px); }
-  .btn-primary:disabled { opacity: .55; cursor: not-allowed; }
-  .btn-ghost {
-    background: rgba(255, 255, 255, .04);
-    color: var(--text-soft);
-    border: 1px solid var(--line);
-  }
-  .btn-ghost:hover { background: rgba(255, 255, 255, .08); border-color: var(--line-strong); }
 
-  .done { border-color: rgba(107, 213, 134, .24); background: rgba(107, 213, 134, .04); }
-  .done h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
-  .done p { margin: 0 0 18px; color: var(--muted); max-width: 56ch; font-size: 13.5px; }
-  .done-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 
-  .countdown {
+  .panel {
+    display: flex;
+    flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    padding: 16px 20px 18px;
-    margin-bottom: 10px;
+    padding: 18px 20px 18px;
   }
-  .countdown-head {
+  .panel-head {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -218,486 +93,296 @@
     flex-wrap: wrap;
     margin-bottom: 14px;
   }
-  .countdown-title { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; color: var(--muted); }
-  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px rgba(107, 213, 134, .12); }
-  .deadline { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
-  .timer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-  .unit {
-    padding: 12px 6px 10px;
-    text-align: center;
-    background: rgba(255, 255, 255, .03);
+  .panel-head h2 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+  }
+  .panel-sub { font-size: 11.5px; color: var(--faint); }
+  .panel-note {
+    margin: 16px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--faint);
+  }
+
+  .team-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+  }
+  .team-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .team-row:first-child { padding-top: 8px; }
+  .team-row:last-child { border-bottom: 0; padding-bottom: 8px; }
+  .team-cell { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .team-icon {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    display: block;
+    object-fit: contain;
+  }
+  .team-row .team-name {
+    min-width: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    letter-spacing: -.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .team-maps {
+    display: grid;
+    grid-template-columns: 28px 28px;
+    column-gap: 12px;
+    flex: none;
+    text-align: right;
+    font: 500 18px/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .maps-won { color: var(--good); }
+  .maps-lost { color: var(--bad); }
+  .standings { padding-top: 12px; padding-bottom: 10px; }
+
+  .schedule-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .day { display: grid; gap: 8px; align-content: start; }
+  .day-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .day-date {
+    margin: 0;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .day-count { font-size: 10.5px; color: var(--faint); }
+  .match-item {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(255, 255, 255, .02);
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
+    transition: border-color .15s, background .15s;
   }
-  .value {
-    display: block;
-    font: 500 clamp(24px, 4.8vw, 32px)/1 var(--mono);
-    letter-spacing: -.04em;
+  .match-item:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, .03); }
+  .match-time {
+    font: 500 12px/1 var(--mono);
+    color: var(--muted);
     font-variant-numeric: tabular-nums;
-    color: var(--text);
+    white-space: nowrap;
   }
-  .label { display: block; margin-top: 7px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
-  .countdown-note { margin: 12px 0 0; font-size: 12.5px; color: var(--accent); }
-  .countdown.is-closed .dot { background: var(--bad); box-shadow: 0 0 0 3px rgba(241, 116, 113, .12); }
-  .countdown.is-closed .value { color: var(--faint); }
+  .match-teams { display: grid; gap: 4px; min-width: 0; }
+  .match-team {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 2px 0;
+    font-size: 12.5px;
+    color: var(--text-soft);
+  }
+  .match-team-name {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .team-icon-sm { width: 22px; height: 22px; }
+  .match-team + .match-team { border-top: 1px solid var(--line); padding-top: 6px; }
+  .match-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .match-id { font: 500 10px/1.4 var(--mono); color: var(--faint); }
+  .match-format { font-size: 8.5px; letter-spacing: .06em; color: rgba(255, 255, 255, .4); }
+
+  .foot {
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 11.5px;
+  }
+  .foot p { margin: 0; }
+
+  @media (max-width: 760px) {
+    .schedule-list { grid-template-columns: 1fr; }
+  }
 
   @media (max-width: 640px) {
-    .wrap { padding: 32px 16px 56px; }
-    .fields { grid-template-columns: 1fr; }
-    .card, .player { padding: 16px; }
-    .countdown { padding: 14px 16px 16px; }
-    .unit { padding: 10px 4px 8px; }
-    .actions .btn { width: 100%; }
+    .wrap { padding: 28px 16px 48px; }
+    .panel { padding: 16px; }
+    .standings { padding-top: 10px; }
+    .team-row { padding: 14px 0; }
+    .team-row:first-child { padding-top: 6px; }
+    .team-row .team-name { font-size: 13.5px; }
+    .team-cell { gap: 9px; }
+    .team-icon { width: 28px; height: 28px; }
+    .team-maps { grid-template-columns: 26px 26px; column-gap: 10px; font-size: 17px; }
+    .match-item { grid-template-columns: 40px minmax(0, 1fr) auto; gap: 10px; padding: 9px 10px; }
+    .match-team { font-size: 12px; }
+    .team-icon-sm { width: 20px; height: 20px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
   }
-
-  .rules { padding: 0; }
-  .rules summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 14px 18px;
-    list-style: none;
-    cursor: pointer;
-    font-size: 13.5px;
-    font-weight: 500;
-    border-radius: var(--radius);
-    transition: background .15s;
-  }
-  .rules summary:hover { background: rgba(255, 255, 255, .03); }
-  .rules summary::-webkit-details-marker { display: none; }
-  .rules summary::after {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-right: 1.5px solid var(--faint);
-    border-bottom: 1.5px solid var(--faint);
-    transform: rotate(45deg);
-    transition: transform .15s, border-color .15s;
-  }
-  .rules[open] summary::after { transform: rotate(-135deg); }
-  .rules summary:hover::after { border-color: var(--muted); }
-  .rules summary:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: -2px; }
-  .rules-body { padding: 0 18px 18px; color: var(--muted); font-size: 13px; }
-  .rules-body:empty { padding: 0; }
-  .rules-body p { margin: 0 0 12px; }
-  .rules-body a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
-  .rules-body a:hover { text-decoration: underline; }
-  .rules-body ol { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="hero">
-    <p class="eyebrow">Регистрация команды</p>
-    <h1>Street Dota</h1>
+    <p class="eyebrow">Street Dota · SLAM</p>
+    <h1>SLAM</h1>
+    <p class="lede">Каждый играет с каждым. Все матчи — BO3.</p>
   </header>
 
-  <section class="countdown" id="countdown" aria-label="До конца регистрации">
-    <div class="countdown-head">
-      <span class="countdown-title"><span class="dot" aria-hidden="true"></span><span id="registration-status">Регистрация открыта</span></span>
-      <span class="deadline">до 17 декабря, 18:00 МСК</span>
-    </div>
-    <div class="timer" id="timer" role="timer" aria-label="Время до конца регистрации">
-      <div class="unit"><span class="value" id="cd-days">00</span><span class="label" id="cd-days-label">дней</span></div>
-      <div class="unit"><span class="value" id="cd-hours">00</span><span class="label" id="cd-hours-label">часов</span></div>
-      <div class="unit"><span class="value" id="cd-minutes">00</span><span class="label" id="cd-minutes-label">минут</span></div>
-      <div class="unit"><span class="value" id="cd-seconds">00</span><span class="label" id="cd-seconds-label">секунд</span></div>
-    </div>
-    <p class="countdown-note" id="countdown-note" hidden></p>
-  </section>
+  <main class="content">
+    <section class="panel standings" aria-label="Результаты по картам">
+      <ul class="team-list" id="standings-list"></ul>
+    </section>
 
-  <details class="card rules">
-    <summary>Правила!</summary>
-    <div class="rules-body">
-      <p><a href="https://discord.gg/fCstVngdKk" target="_blank" rel="noopener">Ссылка на дискорд сервер (https://discord.gg/fCstVngdKk)</a></p>
-      <ol>
-        <li>Запрещено использование читов и сторонних программ.</li>
-        <li>Запрещён обман в любом его виде (MMR, игра не со своего аккаунта и т.д.).</li>
-        <li>При подозрениях в нечестной игре администрация вправе провести проверку.</li>
-        <li>Общее количество MMR на команду не должно превышать 22 000.</li>
-        <li>У каждой команды есть право на паузы общей длительностью 15 минут.</li>
-        <li>Участники вправе договариваться о времени проведения игры.</li>
-        <li>Запрещено задерживать игру более чем на сутки.</li>
-        <li>После договора о времени проведения участники обязаны проинформировать об этом организаторов.</li>
-        <li>Участники обязаны зайти на дискорд сервер турнира.</li>
-      </ol>
-    </div>
-  </details>
-
-  <form id="reg" novalidate>
-    <div class="card team">
-      <div class="field">
-        <label for="team">Название команды</label>
-        <input id="team" name="team" type="text" placeholder="например, Team Spirit"
-               autocomplete="off" spellcheck="false" required aria-describedby="team-err">
-        <p class="err" id="team-err"></p>
+    <section class="panel schedule" aria-labelledby="schedule-title">
+      <div class="panel-head">
+        <h2 id="schedule-title">Расписание</h2>
+        <span class="panel-sub">время рекомендательное</span>
       </div>
-    </div>
+      <div class="schedule-list" id="schedule-list"></div>
+      <p class="panel-note">Все матчи — BO3. Время рекомендательное — можно изменить по договорённости.</p>
+    </section>
+  </main>
 
-    <div id="players"></div>
-
-    <div class="progress">
-      <span>Заполнено игроков</span>
-      <span class="bar"><span id="progress-fill"></span></span>
-      <span id="progress-label">0 из 5</span>
-    </div>
-
-    <p class="form-error" id="form-error" role="alert" hidden></p>
-
-    <div class="actions">
-      <p class="note">Нажимая «Отправить заявку», вы передаёте данные организатору турнира.</p>
-      <button class="btn btn-primary" id="submit" type="submit">Отправить заявку</button>
-    </div>
-  </form>
-
-  <section class="card done" id="done" hidden aria-live="polite">
-    <h2>Заявка отправлена</h2>
-    <p id="done-text"></p>
-    <div class="done-actions">
-      <button class="btn btn-ghost" id="copy" type="button">Скопировать заявку</button>
-      <button class="btn btn-ghost" id="again" type="button">Заполнить ещё одну</button>
-    </div>
-  </section>
+  <footer class="foot">
+    <p>Время матчей — рекомендательное. Обновлено 17.12.2026.</p>
+  </footer>
 </div>
 
 <script>
 (function () {
   "use strict";
 
-  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwPaT4uWHukuHGu5N3yIsVIQwoH2j4mVdUVWlEiE4LC3uYzY9QiAcfq-Jatdg4lD2aw/exec";
-
-  var PLAYER_COUNT = 5;
-
-  var PLAYER_FIELDS = [
-    { key: "steam", label: "Steam", inputmode: "url", placeholder: "steamcommunity.com/id/nick" },
-    { key: "tg", label: "Telegram", inputmode: "text", placeholder: "@nickname" },
-    { key: "db", label: "Dotabuff", inputmode: "url", placeholder: "dotabuff.com/players/12345678" },
-    { key: "mmr", label: "MMR", inputmode: "numeric", placeholder: "6500" }
+  // Команды из листа «Заявки». won/lost — выигранные и проигранные карты.
+  var TEAMS = [
+    { name: "Винни и компания", icon: "icons/venni-i-kompaniya.png", won: 0, lost: 0 },
+    { name: "Team Petr", icon: "icons/team-petr.png", won: 0, lost: 0 },
+    { name: "MINIK+3", icon: "icons/minik-plus-3.png", won: 0, lost: 0 },
+    { name: "сила дружбы", icon: "icons/sila-druzhby.png", won: 0, lost: 0 }
   ];
 
-  var form = document.getElementById("reg");
-  var playersBox = document.getElementById("players");
-  var teamInput = document.getElementById("team");
-  var formError = document.getElementById("form-error");
-  var submitBtn = document.getElementById("submit");
-  var donePanel = document.getElementById("done");
-  var doneText = document.getElementById("done-text");
-  var copyBtn = document.getElementById("copy");
-  var againBtn = document.getElementById("again");
-  var progressLabel = document.getElementById("progress-label");
-  var progressFill = document.getElementById("progress-fill");
-  var countdown = document.getElementById("countdown");
-  var statusEl = document.getElementById("registration-status");
-  var countdownNote = document.getElementById("countdown-note");
-
-  var DEADLINE = new Date("2026-12-17T18:00:00+03:00");
-  var registrationClosed = false;
-
-  var lastPayload = null;
-
-  function clean(value) {
-    return String(value == null ? "" : value).replace(/\s+/g, " ").trim();
-  }
-
-  function asUrl(value) {
-    var s = clean(value);
-    if (!s) return null;
-    try {
-      return new URL(/^[a-z]+:\/\//i.test(s) ? s : "https://" + s);
-    } catch (e) {
-      return null;
+  // Рекомендуемое расписание. Круговая система: каждая команда играет с каждой.
+  var SCHEDULE = [
+    {
+      day: "19 декабря",
+      matches: [
+        { id: "M1", time: "21:00", a: "Винни и компания", b: "Team Petr" },
+        { id: "M2", time: "23:00", a: "MINIK+3", b: "сила дружбы" }
+      ]
+    },
+    {
+      day: "20 декабря",
+      matches: [
+        { id: "M3", time: "21:00", a: "Винни и компания", b: "MINIK+3" },
+        { id: "M4", time: "23:00", a: "Team Petr", b: "сила дружбы" }
+      ]
+    },
+    {
+      day: "21 декабря",
+      matches: [
+        { id: "M5", time: "21:00", a: "Винни и компания", b: "сила дружбы" },
+        { id: "M6", time: "23:00", a: "Team Petr", b: "MINIK+3" }
+      ]
     }
+  ];
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
   }
 
-  function normalizeLink(value) {
-    if (/^[a-z]+:\/\//i.test(value)) return value;
-    if (/^\S+\.\S+$/.test(value)) return "https://" + value;
-    return value;
-  }
-
-  function normalize(key, value) {
-    var s = clean(value);
-    if (!s) return "";
-
-    if (key === "tg") {
-      var nick = s.replace(/^(https?:\/\/)?(www\.)?(t\.me|telegram\.me)\//i, "").replace(/^@/, "");
-      return /^[a-z0-9_]{4,32}$/i.test(nick) ? "@" + nick : s;
-    }
-
-    if (key === "mmr") {
-      var digits = s.replace(/[\s\u00a0]/g, "");
-      return /^\d{1,6}$/.test(digits) ? digits : "";
-    }
-
-    var url = asUrl(s);
-    if (url && key === "steam" && /(^|\.)steamcommunity\.com$/i.test(url.hostname)) {
-      return "https://steamcommunity.com" + url.pathname.replace(/\/+$/, "");
-    }
-    if (url && key === "db" && /(^|\.)dotabuff\.com$/i.test(url.hostname)) {
-      var match = url.pathname.match(/^\/players\/(\d+)/);
-      if (match) return "https://www.dotabuff.com/players/" + match[1];
-    }
-    return normalizeLink(s);
-  }
-
-  function fieldMessage(key) {
-    return key === "mmr" ? "MMR — только цифры, например 6500" : "Заполните поле";
-  }
-
-  function pad(value) {
-    return String(value).padStart(2, "0");
-  }
-
-  function plural(value, one, few, many) {
-    var mod10 = value % 10;
-    var mod100 = value % 100;
+  function plural(n, one, few, many) {
+    var mod10 = n % 10;
+    var mod100 = n % 100;
     if (mod10 === 1 && mod100 !== 11) return one;
     if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
     return many;
   }
 
-  function closeRegistration() {
-    if (registrationClosed) return;
-    registrationClosed = true;
-    countdown.classList.add("is-closed");
-    statusEl.textContent = "Регистрация завершена";
-    countdownNote.hidden = false;
-    countdownNote.textContent = "Приём заявок закрыт 17 декабря в 18:00 МСК.";
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Регистрация завершена";
-    formError.hidden = false;
-    formError.textContent = "Регистрация завершена — заявки больше не принимаются.";
+  var standingsList = document.getElementById("standings-list");
+  var scheduleList = document.getElementById("schedule-list");
+
+  function iconFor(name) {
+    for (var i = 0; i < TEAMS.length; i++) {
+      if (TEAMS[i].name === name) return TEAMS[i].icon || "";
+    }
+    return "";
   }
 
-  function renderCountdown() {
-    var left = DEADLINE.getTime() - Date.now();
-    if (left <= 0) {
-      ["cd-days", "cd-hours", "cd-minutes", "cd-seconds"].forEach(function (id) {
-        document.getElementById(id).textContent = "00";
-      });
-      closeRegistration();
-      return true;
-    }
-
-    var days = Math.floor(left / 86400000);
-    var hours = Math.floor(left / 3600000) % 24;
-    var minutes = Math.floor(left / 60000) % 60;
-    var seconds = Math.floor(left / 1000) % 60;
-
-    document.getElementById("cd-days").textContent = pad(days);
-    document.getElementById("cd-hours").textContent = pad(hours);
-    document.getElementById("cd-minutes").textContent = pad(minutes);
-    document.getElementById("cd-seconds").textContent = pad(seconds);
-
-    document.getElementById("cd-days-label").textContent = plural(days, "день", "дня", "дней");
-    document.getElementById("cd-hours-label").textContent = plural(hours, "час", "часа", "часов");
-    document.getElementById("cd-minutes-label").textContent = plural(minutes, "минута", "минуты", "минут");
-    document.getElementById("cd-seconds-label").textContent = plural(seconds, "секунда", "секунды", "секунд");
-    return false;
+  function renderStandings() {
+    standingsList.innerHTML = TEAMS.map(function (team) {
+      return '<li class="team-row">' +
+        '<span class="team-cell">' +
+          (team.icon ? '<img class="team-icon" src="' + esc(team.icon) + '" alt="" width="30" height="30">' : '') +
+          '<span class="team-name" title="' + esc(team.name) + '">' + esc(team.name) + '</span>' +
+        '</span>' +
+        '<span class="team-maps">' +
+          '<span class="maps-won" title="Выигранные карты" aria-label="Выигранные карты: ' + esc(team.won) + '">' + esc(team.won) + '</span>' +
+          '<span class="maps-lost" title="Проигранные карты" aria-label="Проигранные карты: ' + esc(team.lost) + '">' + esc(team.lost) + '</span>' +
+        '</span>' +
+      '</li>';
+    }).join("");
   }
 
-  var CAPTAIN_ICON = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5 5.5 8 8 4l2.5 4 3-2.5-1.2 7H3.7l-1.2-7Z"/></svg>';
-
-  playersBox.innerHTML = Array.from({ length: PLAYER_COUNT }, function (_, i) {
-    var n = i + 1;
-    var isCaptain = n === 1;
-    return '<div class="player" role="group" aria-labelledby="p' + n + '-head">' +
-      '<div class="player-head"><span class="num" aria-hidden="true">' + n + '</span>' +
-      '<h2 id="p' + n + '-head">Игрок ' + n + '</h2>' +
-      (isCaptain ? '<span class="captain">' + CAPTAIN_ICON + 'Капитан</span>' : '') +
-      '</div>' +
-      '<div class="fields">' +
-      PLAYER_FIELDS.map(function (f) {
-        var id = "p" + n + "-" + f.key;
-        var optional = f.key === "tg" && !isCaptain;
-        var hint = f.key === "tg"
-          ? ' <span class="field-hint">(' + (optional ? "необязательно" : "обязательно") + ')</span>'
-          : "";
-        var placeholder = f.key === "tg" && optional ? "если есть" : f.placeholder;
-        return '<div class="field">' +
-          '<label for="' + id + '">' + f.label + hint + '</label>' +
-          '<input id="' + id + '" name="p' + n + '_' + f.key + '" type="text" inputmode="' + f.inputmode +
-          '" placeholder="' + placeholder + '" autocomplete="off" autocapitalize="off" spellcheck="false"' +
-          (optional ? '' : ' required') + ' aria-describedby="' + id + '-err">' +
-          '<p class="err" id="' + id + '-err"></p>' +
-          '</div>';
-      }).join("") +
-      '</div></div>';
-  }).join("");
-
-  function fieldEl(n, key) {
-    return document.getElementById("p" + n + "-" + key);
+  function scheduleTeam(name) {
+    var icon = iconFor(name);
+    return '<span class="match-team" title="' + esc(name) + '">' +
+      (icon ? '<img class="team-icon team-icon-sm" src="' + esc(icon) + '" alt="" width="22" height="22">' : '') +
+      '<span class="match-team-name">' + esc(name) + '</span>' +
+    '</span>';
   }
 
-  function setError(el, message) {
-    el.setAttribute("aria-invalid", "true");
-    var box = document.getElementById(el.id + "-err");
-    if (box) box.textContent = message;
+  function renderSchedule() {
+    scheduleList.innerHTML = SCHEDULE.map(function (day) {
+      return '<section class="day" aria-label="' + esc(day.day) + '">' +
+        '<div class="day-head"><h3 class="day-date">' + esc(day.day) + '</h3><span class="day-count">' +
+          day.matches.length + ' ' + plural(day.matches.length, "матч", "матча", "матчей") +
+        '</span></div>' +
+        day.matches.map(function (m) {
+          return '<article class="match-item" aria-label="' +
+            esc("Матч " + m.id + ": " + m.a + " против " + m.b + ", " + m.time) + '">' +
+            '<span class="match-time">' + esc(m.time) + '</span>' +
+            '<div class="match-teams">' + scheduleTeam(m.a) + scheduleTeam(m.b) + '</div>' +
+            '<span class="match-meta"><span class="match-id">' + esc(m.id) + '</span><span class="match-format">BO3</span></span>' +
+          '</article>';
+        }).join("") +
+      '</section>';
+    }).join("");
   }
 
-  function clearError(el) {
-    el.removeAttribute("aria-invalid");
-    var box = document.getElementById(el.id + "-err");
-    if (box) box.textContent = "";
-  }
-
-  function updateProgress() {
-    var filled = 0;
-    for (var n = 1; n <= PLAYER_COUNT; n++) {
-      var ok = PLAYER_FIELDS.every(function (f) {
-        if (f.key === "tg" && n > 1) return true;
-        return normalize(f.key, fieldEl(n, f.key).value) !== "";
-      });
-      if (ok) filled++;
-      playersBox.children[n - 1].dataset.filled = String(ok);
-    }
-    progressLabel.textContent = filled + " из " + PLAYER_COUNT;
-    progressFill.style.width = (filled / PLAYER_COUNT) * 100 + "%";
-  }
-
-  function readForm() {
-    var errors = [];
-    var data = { team: clean(teamInput.value) };
-
-    if (data.team.length < 2) {
-      errors.push({ el: teamInput, message: "Укажите название команды" });
-    }
-
-    for (var n = 1; n <= PLAYER_COUNT; n++) {
-      for (var i = 0; i < PLAYER_FIELDS.length; i++) {
-        var f = PLAYER_FIELDS[i];
-        var el = fieldEl(n, f.key);
-        var value = normalize(f.key, el.value);
-        var optional = f.key === "tg" && n > 1;
-        data["p" + n + "_" + f.key] = value || clean(el.value);
-        if (!value && !optional) errors.push({ el: el, message: fieldMessage(f.key) });
-      }
-    }
-
-    return { data: data, errors: errors };
-  }
-
-  function applicationText(data) {
-    var lines = ["Заявка на турнир по Dota 2", "Команда: " + data.team];
-    for (var n = 1; n <= PLAYER_COUNT; n++) {
-      var tg = data["p" + n + "_tg"] || "не указан";
-      lines.push("Игрок " + n + (n === 1 ? " (капитан)" : "") + " — Steam: " + data["p" + n + "_steam"] +
-        ", Telegram: " + tg +
-        ", Dotabuff: " + data["p" + n + "_db"] +
-        ", MMR: " + data["p" + n + "_mmr"]);
-    }
-    return lines.join("\n");
-  }
-
-  function showDone(data) {
-    lastPayload = data;
-    doneText.textContent = "Команда «" + data.team + "» зарегистрирована. " +
-      "Если организатор не подтвердит заявку в течение пары минут, скопируйте её и отправьте ему в Telegram.";
-    form.hidden = true;
-    donePanel.hidden = false;
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    donePanel.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-  }
-
-  async function send(data) {
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Отправляем…";
-    formError.hidden = true;
-
-    try {
-      await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
-      showDone(data);
-    } catch (e) {
-      formError.hidden = false;
-      formError.textContent = "Не удалось отправить заявку: проверьте интернет и нажмите «Отправить заявку» ещё раз.";
-    } finally {
-      if (!registrationClosed) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Отправить заявку";
-      }
-    }
-  }
-
-  form.addEventListener("input", function (event) {
-    if (event.target.matches("input")) clearError(event.target);
-    updateProgress();
-  });
-
-  form.addEventListener("submit", function (event) {
-    event.preventDefault();
-
-    if (registrationClosed) {
-      formError.hidden = false;
-      formError.textContent = "Регистрация завершена — заявки больше не принимаются.";
-      return;
-    }
-
-    var result = readForm();
-    [teamInput].concat(Array.prototype.slice.call(form.querySelectorAll("input[id^='p']"))).forEach(clearError);
-
-    if (result.errors.length) {
-      result.errors.forEach(function (item) { setError(item.el, item.message); });
-      formError.hidden = false;
-      formError.textContent = "Проверьте отмеченные поля — заявка не отправлена.";
-      result.errors[0].el.focus();
-      return;
-    }
-
-    if (!ENDPOINT) {
-      formError.hidden = false;
-      formError.textContent = "Форма ещё не подключена к таблице. Организатору нужно вставить ссылку на веб-приложение Google Apps Script в переменную ENDPOINT.";
-      return;
-    }
-
-    formError.hidden = true;
-    send(result.data);
-  });
-
-  copyBtn.addEventListener("click", async function () {
-    var text = applicationText(lastPayload);
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (e) {
-      var area = document.createElement("textarea");
-      area.value = text;
-      area.style.position = "fixed";
-      area.style.opacity = "0";
-      document.body.appendChild(area);
-      area.select();
-      document.execCommand("copy");
-      area.remove();
-    }
-    copyBtn.textContent = "Скопировано";
-    setTimeout(function () { copyBtn.textContent = "Скопировать заявку"; }, 2000);
-  });
-
-  againBtn.addEventListener("click", function () {
-    form.reset();
-    form.querySelectorAll("input").forEach(clearError);
-    formError.hidden = !registrationClosed;
-    if (registrationClosed) {
-      formError.textContent = "Регистрация завершена — заявки больше не принимаются.";
-    }
-    lastPayload = null;
-    updateProgress();
-    donePanel.hidden = true;
-    form.hidden = false;
-    teamInput.focus();
-    window.scrollTo({ top: 0, behavior: "auto" });
-  });
-
-  if (!renderCountdown()) {
-    var countdownTimer = setInterval(function () {
-      if (renderCountdown()) clearInterval(countdownTimer);
-    }, 1000);
-  }
-
-  updateProgress();
+  renderStandings();
+  renderSchedule();
 })();
 </script>
 </body>
