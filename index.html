@@ -190,10 +190,20 @@
     transition: border-color .15s, background .15s;
   }
   .match-item:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, .03); }
+  .match-when { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
   .match-time {
     font: 500 12px/1 var(--mono);
     color: var(--muted);
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .match-exact {
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--good);
     white-space: nowrap;
   }
   .match-teams { display: grid; gap: 4px; min-width: 0; }
@@ -267,15 +277,15 @@
     <section class="panel schedule" aria-labelledby="schedule-title">
       <div class="panel-head">
         <h2 id="schedule-title">Расписание</h2>
-        <span class="panel-sub">время рекомендательное</span>
+        <span class="panel-sub">время: точное / рекомендуемое</span>
       </div>
       <div class="schedule-list" id="schedule-list"></div>
-      <p class="panel-note">Все матчи — BO3. Время рекомендательное — можно изменить по договорённости.</p>
+      <p class="panel-note">Все матчи — BO3. Время с пометкой «точно» согласовано; остальное — рекомендательное.</p>
     </section>
   </main>
 
   <footer class="foot">
-    <p>Время матчей — рекомендательное. Обновлено 17.12.2026.</p>
+    <p>Время матчей — рекомендательное, если не отмечено «точно». Обновлено 17.12.2026.</p>
   </footer>
 </div>
 
@@ -296,7 +306,7 @@
     {
       day: "18 декабря",
       matches: [
-        { id: "M1", time: "21:00", a: "Винни и компания", b: "Team Petr" },
+        { id: "M1", time: "19:00", exact: true, a: "Винни и компания", b: "Team Petr" },
         { id: "M2", time: "23:00", a: "MINIK+3", b: "сила дружбы" }
       ]
     },
@@ -372,7 +382,10 @@
         day.matches.map(function (m) {
           return '<article class="match-item" aria-label="' +
             esc("Матч " + m.id + ": " + m.a + " против " + m.b + ", " + m.time) + '">' +
-            '<span class="match-time">' + esc(m.time) + '</span>' +
+            '<span class="match-when">' +
+              '<span class="match-time">' + esc(m.time) + '</span>' +
+              (m.exact ? '<span class="match-exact">точно</span>' : '') +
+            '</span>' +
             '<div class="match-teams">' + scheduleTeam(m.a) + scheduleTeam(m.b) + '</div>' +
             '<span class="match-meta"><span class="match-id">' + esc(m.id) + '</span><span class="match-format">BO3</span></span>' +
           '</article>';
