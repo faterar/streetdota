@@ -217,11 +217,23 @@
     color: var(--text-soft);
   }
   .match-team-name {
+    flex: 1;
     min-width: 0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  .match-score {
+    flex: none;
+    min-width: 10px;
+    text-align: right;
+    font: 500 12px/1 var(--mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--faint);
+  }
+  .match-team.is-winner .match-team-name { color: var(--text); font-weight: 500; }
+  .match-team.is-winner .match-score { color: var(--text); }
+  .match-team.is-loser .match-team-name { color: var(--faint); }
   .team-icon-sm { width: 22px; height: 22px; }
   .match-team + .match-team { border-top: 1px solid var(--line); padding-top: 6px; }
   .match-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
@@ -237,7 +249,7 @@
   }
   .foot p { margin: 0; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 960px) {
     .schedule-list { grid-template-columns: 1fr; }
   }
 
@@ -285,7 +297,7 @@
   </main>
 
   <footer class="foot">
-    <p>Время матчей — рекомендательное, если не отмечено «точно». Обновлено 18.12.2026.</p>
+    <p>Время матчей — рекомендательное, если не отмечено «точно». Обновлено 19.12.2026.</p>
   </footer>
 </div>
 
@@ -295,8 +307,8 @@
 
   // Команды из листа «Заявки». won/lost — выигранные и проигранные карты.
   var TEAMS = [
-    { name: "Винни и компания", icon: "icons/venni-i-kompaniya.png", won: 0, lost: 0 },
-    { name: "Team Petr", icon: "icons/team-petr.png", won: 0, lost: 0 },
+    { name: "Винни и компания", icon: "icons/venni-i-kompaniya.png", won: 2, lost: 0 },
+    { name: "Team Petr", icon: "icons/team-petr.png", won: 0, lost: 2 },
     { name: "MINIK+3", icon: "icons/minik-plus-3.png", won: 0, lost: 0 },
     { name: "сила дружбы", icon: "icons/sila-druzhby.png", won: 0, lost: 0 }
   ];
@@ -306,7 +318,7 @@
     {
       day: "18 декабря",
       matches: [
-        { id: "M1", time: "23:00", exact: true, a: "Винни и компания", b: "Team Petr" },
+        { id: "M1", time: "23:00", exact: true, a: "Винни и компания", b: "Team Petr", aScore: 2, bScore: 0 },
         { id: "M2", time: "23:00", a: "MINIK+3", b: "сила дружбы" }
       ]
     },
@@ -365,11 +377,14 @@
     }).join("");
   }
 
-  function scheduleTeam(name) {
+  function scheduleTeam(name, score, otherScore) {
     var icon = iconFor(name);
-    return '<span class="match-team" title="' + esc(name) + '">' +
+    var hasScore = typeof score === "number" && typeof otherScore === "number";
+    var cls = "match-team" + (hasScore ? (score > otherScore ? " is-winner" : " is-loser") : "");
+    return '<span class="' + cls + '" title="' + esc(name) + '">' +
       (icon ? '<img class="team-icon team-icon-sm" src="' + esc(icon) + '" alt="" width="22" height="22">' : '') +
       '<span class="match-team-name">' + esc(name) + '</span>' +
+      (hasScore ? '<span class="match-score" aria-label="Карты: ' + esc(score) + '">' + esc(score) + '</span>' : '') +
     '</span>';
   }
 
@@ -380,13 +395,16 @@
           day.matches.length + ' ' + plural(day.matches.length, "матч", "матча", "матчей") +
         '</span></div>' +
         day.matches.map(function (m) {
+          var scoreText = (typeof m.aScore === "number" && typeof m.bScore === "number")
+            ? ", счёт " + m.aScore + ":" + m.bScore
+            : "";
           return '<article class="match-item" aria-label="' +
-            esc("Матч " + m.id + ": " + m.a + " против " + m.b + ", " + m.time) + '">' +
+            esc("Матч " + m.id + ": " + m.a + " против " + m.b + ", " + m.time + scoreText) + '">' +
             '<span class="match-when">' +
               '<span class="match-time">' + esc(m.time) + '</span>' +
               (m.exact ? '<span class="match-exact">точно</span>' : '') +
             '</span>' +
-            '<div class="match-teams">' + scheduleTeam(m.a) + scheduleTeam(m.b) + '</div>' +
+            '<div class="match-teams">' + scheduleTeam(m.a, m.aScore, m.bScore) + scheduleTeam(m.b, m.bScore, m.aScore) + '</div>' +
             '<span class="match-meta"><span class="match-id">' + esc(m.id) + '</span><span class="match-format">BO3</span></span>' +
           '</article>';
         }).join("") +
